@@ -4,6 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 test('pages load with images, no overflow and no accessibility violations', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  // Audit final colours, not frames captured halfway through an entrance fade.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of ['/', '/cottage/', '/gallery/', '/explore/', '/contact/', '/privacy/']) {
     await page.goto(route);
     await expect(page.locator('h1')).toBeVisible();

@@ -2,6 +2,7 @@
 import Brand from './Brand.astro';
 import { nav, href, site, contactLinks } from '../data/site';
 import { ArrowUpRight, MapPin } from '@lucide/astro';
+const onContact = Astro.url.pathname === href('/contact/');
 ---
 <footer class="site-footer">
   <div class="container footer-top">
@@ -13,4 +14,8 @@ import { ArrowUpRight, MapPin } from '@lucide/astro';
 </footer>
 {!site.live && <aside class="preview-notice" aria-label="Website preview notice">Design preview · Photography is for inspiration. Property details and contact information are being confirmed.</aside>}
 
-{contactLinks.length > 0 && <nav class="mobile-contact" aria-label="Quick contact">{contactLinks.slice(0, 2).map(link => <a href={link.url}>{link.label}<ArrowUpRight size={15}/></a>)}</nav>}
+{(contactLinks.length > 0 || !onContact) && <nav class="mobile-contact" aria-label="Quick contact">
+  {contactLinks.length > 0
+    ? contactLinks.slice(0, 2).map(link => <a href={link.url}>{link.label}<ArrowUpRight size={16}/></a>)
+    : <a href={site.bookingUrl || href('/contact/')}>{site.bookingUrl ? 'Book your stay' : 'Plan your stay'}<ArrowUpRight size={16}/></a>}
+</nav>}

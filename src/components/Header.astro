@@ -15,20 +15,32 @@ const { overlay = false } = Astro.props;
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
     <a href={href('/')}>Home</a>
-    {nav.map(item => <a href={href(item.path)}>{item.label}</a>)}
+    {nav.map(item => <a href={href(item.path)} aria-current={Astro.url.pathname === href(item.path) ? 'page' : undefined}>{item.label}</a>)}
     <a href={href('/contact/')}>Plan your stay <ArrowUpRight size={18}/></a>
   </nav>
 </header>
 <script>
+  const header = document.querySelector<HTMLElement>('.site-header');
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const menu = document.querySelector<HTMLElement>('#mobile-nav');
-  function closeMenu() { toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', 'Open menu'); if (menu) menu.hidden = true; }
-  toggle?.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    toggle.setAttribute('aria-label', expanded ? 'Open menu' : 'Close menu');
-    if (menu) menu.hidden = expanded;
-  });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
-  matchMedia('(min-width: 900px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+  function setMenu(open: boolean) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (menu) menu.hidden = !open;
+    document.documentElement.classList.toggle('menu-locked', open);
+    // Keep keyboard and screen reader focus inside the header while the menu covers the page.
+    document.querySelectorAll<HTMLElement>('main, .site-footer, .preview-notice, .mobile-contact').forEach(el => { el.inert = open; });
+  }
+  const isOpen = () => toggle?.getAttribute('aria-expanded') === 'true';
+  toggle?.addEventListener('click', () => setMenu(!isOpen()));
+  menu?.addEventListener('click', event => { if ((event.target as Element).closest('a')) setMenu(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && isOpen()) { setMenu(false); toggle?.focus(); } });
+  matchMedia('(min-width: 900px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+  addEventListener('pageshow', () => setMenu(false));
+  function onScroll() {
+    header?.classList.toggle('is-scrolled', scrollY > 24);
+    document.documentElement.classList.toggle('past-hero', scrollY > innerHeight * .6);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 </script>
