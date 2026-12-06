@@ -6,7 +6,7 @@ test('pages load with images, no overflow and no accessibility violations', asyn
   page.on('pageerror', error => errors.push(error.message));
   // Audit final colours, not frames captured halfway through an entrance fade.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const route of ['/', '/cottage/', '/gallery/', '/explore/', '/contact/', '/privacy/']) {
+  for (const route of ['/', '/stays/aiva-hillstay/', '/stays/etern-home-stay/', '/explore/', '/contact/', '/privacy/']) {
     await page.goto(route);
     await expect(page.locator('h1')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
@@ -19,11 +19,10 @@ test('pages load with images, no overflow and no accessibility violations', asyn
   expect(errors).toEqual([]);
 });
 
-test('gallery filters and lightbox work with keyboard and restore focus', async ({ page }) => {
-  await page.goto('/gallery/');
-  await page.getByRole('button', { name: 'The stay' }).click();
-  await expect(page.locator('.gallery-grid figure:visible')).toHaveCount(2);
-  const first = page.locator('.gallery-open:visible').first();
+test('stay gallery lightbox works with keyboard and restores focus', async ({ page }) => {
+  await page.goto('/stays/etern-home-stay/');
+  await expect(page.locator('.gallery-grid figure')).toHaveCount(13);
+  const first = page.locator('.gallery-open').first();
   await first.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   const oldCaption = await page.locator('#lightbox-caption').textContent();
@@ -32,8 +31,6 @@ test('gallery filters and lightbox work with keyboard and restore focus', async 
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(first).toBeFocused();
-  await page.getByRole('button', { name: 'All moments' }).click();
-  await expect(page.locator('.gallery-grid figure:visible')).toHaveCount(6);
 });
 
 test('mobile navigation opens and closes using Escape', async ({ page }, testInfo) => {
@@ -45,15 +42,15 @@ test('mobile navigation opens and closes using Escape', async ({ page }, testInf
   await page.keyboard.press('Escape');
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).not.toBeVisible();
   await menu.click();
-  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Gallery' }).click();
-  await expect(page).toHaveURL(/\/gallery\//);
+  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Explore Wayanad' }).click();
+  await expect(page).toHaveURL(/\/explore\//);
 });
 
 test('core property content works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4321/cottage/');
+  await page.goto('http://127.0.0.1:4321/stays/aiva-hillstay/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Gallery', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore Wayanad', exact: true }).first()).toBeVisible();
   await context.close();
 });

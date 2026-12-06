@@ -52,7 +52,7 @@ export const places: Place[] = [
     timing: 'Safari 6:00–10:00 am and 3:00–6:00 pm (DTPC listing)', note: 'Arrive early; slots are limited. Sightings are never guaranteed.',
     contact: [{ label: 'Muthanga range', phone: '+914936271015' }, { label: 'Wildlife Warden', phone: '+918547603561' }] },
   { id: 'banasura', name: 'Banasura Sagar Dam', type: 'Lake', image: banasura,
-    alt: 'Banasura Sagar reservoir with small green islands', credit: { author: 'Athulvis', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Banasura_sagar_dam_22.jpg' },
+    alt: 'Banasura Sagar reservoir with green islands and misty hills behind', credit: { author: 'Dinesh Valke', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:View_from_Banasura_Sagar_Dam_(49110376212).jpg' },
     blurb: 'India’s largest earthen dam, with islands in the reservoir and hills behind. Boating and gentle walks at the edge.',
     contact: [DTPC] },
 ];

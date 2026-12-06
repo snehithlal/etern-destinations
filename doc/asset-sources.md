@@ -40,7 +40,12 @@ Real photographs of the named places, used under the licences shown. Credit line
 | `cheengeri.jpg` | Vinayaraj, CC BY-SA 4.0, [Banasura hills from Pulinjal](https://commons.wikimedia.org/wiki/File:Banasura_hills_from_View_Point_Wayanad_Resort,_Pulinjal_(19).jpg) (illustrative Wayanad hills, not the Cheengeri summit) |
 | `edakkal.jpg` | Ingo Mehling, CC BY-SA 4.0, [File:Edakkal Caves - Petroglyphs - 1.jpg](https://commons.wikimedia.org/wiki/File:Edakkal_Caves_-_Petroglyphs_-_1.jpg) |
 | `muthanga.jpg` | Shivsharan Trasi, CC BY-SA 4.0, [File:Elephants graze in Wayanad, Kerala.jpg](https://commons.wikimedia.org/wiki/File:Elephants_graze_in_Wayanad,_Kerala.jpg) |
-| `banasura.jpg` | Athulvis, CC BY-SA 4.0, [File:Banasura sagar dam 22.jpg](https://commons.wikimedia.org/wiki/File:Banasura_sagar_dam_22.jpg) |
+| `banasura.jpg` | Dinesh Valke, CC BY-SA 2.0, [View from Banasura Sagar Dam](https://commons.wikimedia.org/wiki/File:View_from_Banasura_Sagar_Dam_(49110376212).jpg) |
 | `canopy.jpg` | Shivsharan Trasi, CC BY-SA 4.0, [File:Moist Deciduous Forest - Wayanad, Kerala.jpg](https://commons.wikimedia.org/wiki/File:Moist_Deciduous_Forest_-_Wayanad,_Kerala.jpg) |
 
 Contact numbers/timings on the Explore page come from public DTPC Wayanad and Kerala Tourism listings; re-verify periodically (see `src/data/places.ts`).
+
+## Home hero and stay photos
+
+- `src/assets/images/hero-forest.jpg`: Dinesh Valke, CC BY-SA 2.0, [Lakkidi View Point](https://commons.wikimedia.org/wiki/File:..._Lakkidi_View_Point_(49105775757).jpg). Wayanad forest, used as the home hero.
+- `src/assets/images/stays/`: owner-supplied photographs of Etern Home Stay and an Etern Architects render of AIVA Hillstay, from the owner's folder (Dec 2026). Replace the AIVA render with real photographs when available.

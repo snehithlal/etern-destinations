@@ -66,7 +66,7 @@ p { margin-bottom: 22px; }
 .hero { position: relative; min-height: 760px; height: min(920px, 96svh); color: #fff; display: flex; align-items: center; background: #35493e; }
 .hero-image, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-image { object-position: 50% 50%; }
-.hero-shade { background: linear-gradient(180deg, #12241f55, #12241f28 30%, #12241f30 55%, #10231bd9 100%); }
+.hero-shade { background: linear-gradient(180deg, #12241f99, #12241f55 28%, #12241f50 55%, #10231bd9 100%); }
 .hero-copy { position: relative; padding-top: 92px; text-align: center; }
 .hero-eyebrow { margin-bottom: 26px; font-size: 11px; letter-spacing: .25em; }
 .hero-eyebrow > span { height: 5px; width: 5px; border-radius: 50%; background: #e5dfac; }
@@ -388,3 +388,20 @@ p { margin-bottom: 22px; }
 .credit { font-size: 11px; color: var(--muted); }
 .credit a { text-decoration: underline; }
 @media (max-width: 760px) { .place-grid { grid-template-columns: 1fr; gap: 48px; } .place-card p { font-size: 16px; } .place-meta { font-size: 15px !important; } .place-contact { font-size: 16px; } }
+
+/* Stays */
+.stay-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; margin-top: 44px; }
+.stay-tile { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; color: #fff; background: #1d2b24; }
+.stay-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.stay-tile:hover img, .stay-tile:focus-visible img { transform: scale(1.04); }
+.stay-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0d1a14e6 0%, #0d1a1400 60%); }
+.stay-tile-copy { position: absolute; z-index: 1; left: 30px; right: 30px; bottom: 30px; }
+.stay-tile-copy .eyebrow { color: #ffffffd0; display: block; margin-bottom: 10px; }
+.stay-tile-copy h3 { font-size: clamp(2rem, 3vw, 3rem); margin: 0 0 8px; }
+.stay-tile-copy p { font-size: 14px; margin: 0 0 14px; color: #ffffffe0; }
+.stay-tile-copy .text-link { color: #fff; }
+.stay-head { padding-top: 150px; }
+.stay-head h1 { margin: 10px 0; }
+.stay-highlights { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; color: var(--muted); }
+.stay-highlights li::before { content: '— '; }
+@media (max-width: 760px) { .stay-tiles { grid-template-columns: 1fr; } .stay-tile { aspect-ratio: 1 / 1; } .stay-tile-copy p { font-size: 16px; } .stay-head { padding-top: 120px; } }

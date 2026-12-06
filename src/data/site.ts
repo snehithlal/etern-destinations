@@ -15,8 +15,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'The cottage', path: '/cottage/' },
-  { label: 'Gallery', path: '/gallery/' },
+  { label: 'Our stays', path: '/#stays' },
   { label: 'Explore Wayanad', path: '/explore/' },
 ];
 
