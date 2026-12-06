@@ -46,9 +46,9 @@ p { margin-bottom: 22px; }
 .skip-link:focus { top: 10px; }
 .site-header { position: relative; z-index: 20; color: var(--forest); border-bottom: 1px solid var(--line); }
 .header-overlay { position: absolute; inset: 0 0 auto; color: #fff; border-bottom: 1px solid #ffffff30; }
-.header-inner { width: min(1450px, calc(100% - 80px)); min-height: 104px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.header-inner { width: min(1280px, calc(100% - 112px)); min-height: 104px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-serif); font-size: 30px; line-height: 1; letter-spacing: .14em; }
-.brand svg { height: 49px; width: 44px; }
+.brand svg { height: 40px; width: auto; aspect-ratio: 38 / 34; }
 .brand-sub { display: block; margin-top: 7px; font-family: var(--font-sans); font-size: 8px; line-height: 1; letter-spacing: .19em; font-weight: 500; }
 .desktop-nav { display: flex; gap: 34px; font-size: 12px; }
 .desktop-nav a { padding-block: 12px; position: relative; }
@@ -212,10 +212,10 @@ p { margin-bottom: 22px; }
 @media (min-width: 1600px) { .hero { max-height: 1000px; } }
 @media (max-width: 1100px) {
   .container { width: calc(100% - 72px); }
-  .header-inner { width: calc(100% - 56px); }
+  .header-inner { width: calc(100% - 72px); }
   .desktop-nav { gap: 22px; }
   .brand { font-size: 25px; }
-  .brand svg { width: 38px; }
+  .brand svg { height: 36px; }
   .header-inner { gap: 20px; }
   .feature-copy { padding: 45px 10%; }
   .feature-image { min-height: 540px; }
@@ -225,7 +225,7 @@ p { margin-bottom: 22px; }
 @media (max-width: 899px) {
   .container { width: calc(100% - 48px); }
   .section-space { padding-block: 75px; }
-  .header-inner { min-height: 85px; width: calc(100% - 40px); gap: 15px; }
+  .header-inner { min-height: 85px; width: calc(100% - 48px); gap: 15px; }
   .desktop-nav { display: none; }
   .menu-toggle { display: flex; }
   .header-cta { margin-left: auto; }
@@ -262,9 +262,9 @@ p { margin-bottom: 22px; }
   h2 { font-size: 44px; }
   .section-space { padding-block: 62px; }
   .eyebrow { font-size: 11px; }
-  .header-inner { min-height: 80px; width: calc(100% - 32px); gap: 9px; }
+  .header-inner { min-height: 80px; width: calc(100% - 40px); gap: 9px; }
   .brand { gap: 7px; font-size: 25px; }
-  .brand svg { width: 34px; height: 40px; }
+  .brand svg { height: 32px; width: auto; }
   .brand-sub { font-size: 8px; margin-top: 6px; }
   .header-cta { display: none; }
   .menu-toggle { width: 44px; margin-left: auto; }
