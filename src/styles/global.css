@@ -66,7 +66,7 @@ p { margin-bottom: 22px; }
 .hero { position: relative; min-height: 760px; height: min(920px, 96svh); color: #fff; display: flex; align-items: center; background: #35493e; }
 .hero-image, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-image { object-position: 50% 50%; }
-.hero-shade { background: linear-gradient(180deg, #12241f99, #12241f55 28%, #12241f50 55%, #10231bd9 100%); }
+.hero-shade { background: linear-gradient(180deg, #12241fa6, #12241f6e 28%, #12241f7a 55%, #10231be0 100%); }
 .hero-copy { position: relative; padding-top: 92px; text-align: center; }
 .hero-eyebrow { margin-bottom: 26px; font-size: 11px; letter-spacing: .25em; }
 .hero-eyebrow > span { height: 5px; width: 5px; border-radius: 50%; background: #e5dfac; }
@@ -405,3 +405,37 @@ p { margin-bottom: 22px; }
 .stay-highlights { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; color: var(--muted); }
 .stay-highlights li::before { content: '— '; }
 @media (max-width: 760px) { .stay-tiles { grid-template-columns: 1fr; } .stay-tile { aspect-ratio: 1 / 1; } .stay-tile-copy p { font-size: 16px; } .stay-head { padding-top: 120px; } }
+
+/* Stay page pattern: title, photo mosaic, details + sticky enquiry card, more photos, nearby */
+.stay-mosaic { display: grid; gap: 10px; height: clamp(300px, 46vw, 560px); border-radius: var(--radius, 16px); overflow: hidden; }
+.mosaic-1 { grid-template-columns: 1fr; }
+.mosaic-2 { grid-template-columns: 2fr 1fr; }
+.mosaic-3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+.mosaic-4, .mosaic-5 { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.mosaic-item { position: relative; overflow: hidden; display: block; aspect-ratio: auto; min-height: 0; }
+.mosaic-item:first-child { grid-row: 1 / -1; }
+.mosaic-item img { width: 100%; height: 100%; object-fit: cover; }
+.mosaic-4 .mosaic-item:last-child { grid-column: 2 / -1; }
+.image-caption { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+.stay-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 8%; align-items: start; }
+.stay-main h2 { margin: 12px 0 22px; }
+.stay-facts { list-style: none; padding: 0; margin: 0 0 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.stay-facts li { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 13px; }
+.stay-subhead { margin: 34px 0 10px; font-size: 26px; }
+.stay-card { position: sticky; top: 110px; background: #e9ebdf; border-radius: 16px; padding: 32px; display: grid; gap: 14px; }
+.stay-card h3 { font-size: 30px; margin: 0; }
+.stay-card p { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) { .stay-body { grid-template-columns: 1fr; gap: 40px; } .stay-card { position: static; } }
+@media (max-width: 640px) {
+  .stay-mosaic { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .mosaic-item:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .mosaic-item { aspect-ratio: 1 / 1; }
+  .mosaic-4 .mosaic-item:last-child, .mosaic-3 .mosaic-item:last-child { grid-column: auto; }
+  .stay-card p, .stay-facts li { font-size: 15px; }
+}
+
+/* Contact: stay cards */
+.stay-contacts { display: grid; gap: 24px; align-content: start; }
+.stay-contact { background: #e9ebdf; border-radius: 16px; padding: 30px; display: grid; gap: 12px; }
+.stay-contact h3 { font-size: 30px; margin: 0; }
+.stay-contact-actions { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 8px; }

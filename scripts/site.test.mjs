@@ -7,7 +7,7 @@ import { parseEnv } from 'node:util';
 const env = { ...(existsSync('.env') ? parseEnv(readFileSync('.env', 'utf8')) : {}), ...process.env };
 
 const root = path.resolve(env.OUTPUT_DIR || 'dist');
-const routes = ['', 'stays/aiva-hillstay', 'stays/etern-home-stay', 'explore', 'contact', 'privacy'];
+const routes = ['', 'stays/aiva-hillstay', 'stays/etern-home-stay', 'contact', 'privacy'];
 const base = (env.BASE_PATH || '').replace(/\/$/, '');
 const live = env.PUBLIC_SITE_LIVE === 'true';
 

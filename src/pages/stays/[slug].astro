@@ -2,21 +2,52 @@
 import { Image, getImage } from 'astro:assets';
 import { ArrowUpRight, X, ArrowLeft, ArrowRight, MapPin, MessageCircle } from '@lucide/astro';
 import Layout from '../../layouts/Layout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import Nearby from '../../components/Nearby.astro';
 import { stays, enquiryUrl } from '../../data/stays';
 import { href } from '../../data/site';
 export function getStaticPaths() { return stays.map((stay) => ({ params: { slug: stay.slug }, props: { stay } })); }
 const { stay } = Astro.props;
 const full = await Promise.all(stay.gallery.map((p) => getImage({ src: p.src, width: 1800, format: 'webp' })));
 const wa = enquiryUrl(stay);
+const schemaExtra = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: stay.name, description: stay.summary, address: stay.address, image: full[0].src, url: Astro.url.href };
+const faqs = [
+  ['How do I book?', 'Send an enquiry on WhatsApp with your dates and number of guests. The host will confirm availability and rates.'],
+  ['What are the rates and cancellation terms?', 'Rates, minimum stay and cancellation terms are shared by the host with your booking offer.'],
+  ['What time is check-in and check-out?', 'Check-in and check-out times are confirmed by the host when you enquire.'],
+  ['Are children and pets welcome?', 'Please mention your party and any pets in your enquiry so the host can confirm.'],
+];
 ---
-<Layout title={stay.name} description={`${stay.name}, ${stay.place}. ${stay.summary} Enquire on WhatsApp.`}>
-  <section class="container stay-head"><a class="text-link" href={href('/#stays')}><ArrowLeft size={16}/> All stays</a><span class="eyebrow">{stay.place.toUpperCase()}</span><h1>{stay.name}</h1><p class="lead">{stay.tagline}</p></section>
-  <div class="container wide-photo"><Image src={stay.hero.src} alt={stay.hero.alt} widths={[640, 960, 1440, 2000]} sizes="90vw" loading="eager"/>{stay.note && <span class="image-note">{stay.note.toUpperCase()}</span>}</div>
-  <section class="section-space container intro-grid"><div><span class="eyebrow">THE STAY</span><h2>{stay.name}</h2><ul class="stay-highlights">{stay.highlights.map((h) => <li>{h}</li>)}</ul></div><div class="intro-body">{stay.description.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}<p class="place-meta"><MapPin size={16}/> {stay.address}</p><a class="button button-outline" href={wa} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Enquire on WhatsApp</a></div></section>
-  <section class="container gallery-section" aria-label={`${stay.name} photographs`}>
-    <div class="section-heading"><div><span class="eyebrow">GALLERY</span><h2>A look inside.</h2></div></div>
-    <div class="gallery-grid">{stay.gallery.map((photo, index) => <figure><a class="gallery-open" href={full[index].src} data-alt={photo.alt} data-caption={photo.caption} aria-label={`View ${photo.caption.toLowerCase()}`}><Image src={photo.src} alt={photo.alt} widths={[400, 700, 1100]} sizes="(min-width: 700px) 45vw, 90vw" loading={index < 2 ? 'eager' : 'lazy'}/><span class="gallery-expand"><ArrowUpRight size={22}/></span></a><figcaption><span>{photo.caption}</span><span class="eyebrow">{photo.category}</span></figcaption></figure>)}</div>
+<Layout title={stay.name} description={`${stay.name}, ${stay.place}. ${stay.summary} Enquire on WhatsApp.`} schemaExtra={schemaExtra}>
+  <PageHeading label={stay.place.toUpperCase()} title={stay.name} description={stay.tagline}/>
+  <section class="container stay-mosaic-wrap" aria-label={`${stay.name} photographs`}>
+    <div class={`stay-mosaic mosaic-${Math.min(stay.gallery.length, 5)}`}>{stay.gallery.slice(0, 5).map((photo, index) => <a class="gallery-open mosaic-item" href={full[index].src} data-alt={photo.alt} data-caption={photo.caption} aria-label={`View ${photo.caption.toLowerCase()}`}><Image src={photo.src} alt={photo.alt} widths={index === 0 ? [640, 960, 1440] : [320, 480, 720]} sizes={index === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} loading={index === 0 ? 'eager' : 'lazy'}/>{index === 0 && <span class="gallery-expand"><ArrowUpRight size={22}/></span>}</a>)}</div>
+    {stay.note && <p class="image-caption">{stay.note}</p>}
   </section>
+  <section class="container stay-body section-space">
+    <div class="stay-main">
+      <span class="eyebrow">ABOUT THE STAY</span>
+      <h2>{stay.tagline}</h2>
+      <ul class="stay-facts">{stay.highlights.map((h) => <li>{h}</li>)}</ul>
+      {stay.description.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+      <h3 class="stay-subhead">Location</h3>
+      <p class="place-meta"><MapPin size={16}/> {stay.address}</p>
+      <a class="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stay.name + ', ' + stay.address)}`} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={18}/></a>
+    </div>
+    <aside class="stay-card" aria-label="Enquire">
+      <span class="eyebrow">ENQUIRE</span>
+      <h3>{stay.name}</h3>
+      <p>Ask about availability, rooms and rates. We reply on WhatsApp.</p>
+      <a class="button button-dark" href={wa} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Enquire on WhatsApp</a>
+      <a class="text-link" href={href('/#stays')}><ArrowLeft size={16}/> All stays</a>
+    </aside>
+  </section>
+  {stay.gallery.length > 5 && <section class="container gallery-section" aria-label={`More photographs of ${stay.name}`}>
+    <div class="section-heading"><div><span class="eyebrow">GALLERY</span><h2>More to see.</h2></div></div>
+    <div class="gallery-grid">{stay.gallery.slice(5).map((photo, i) => <figure><a class="gallery-open" href={full[i + 5].src} data-alt={photo.alt} data-caption={photo.caption} aria-label={`View ${photo.caption.toLowerCase()}`}><Image src={photo.src} alt={photo.alt} widths={[400, 700, 1100]} sizes="(min-width: 700px) 45vw, 90vw" loading="lazy"/><span class="gallery-expand"><ArrowUpRight size={22}/></span></a><figcaption><span>{photo.caption}</span><span class="eyebrow">{photo.category}</span></figcaption></figure>)}</div>
+  </section>}
+  {stay.slug === 'aiva-hillstay' && <Nearby/>}
+  <section class="container section-space"><div class="section-heading"><div><span class="eyebrow">GOOD TO KNOW</span><h2>Before you book.</h2></div></div><div class="faq-list">{faqs.map(([q, a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
   <dialog class="lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-top"><span>{stay.name.toUpperCase()}</span><button data-close aria-label="Close photograph"><X/></button></div><img src={full[0].src} alt={stay.gallery[0].alt} width="1800" height="1200" loading="lazy"/><div class="lightbox-bottom"><button data-prev aria-label="Previous photograph"><ArrowLeft/></button><p id="lightbox-caption"></p><button data-next aria-label="Next photograph"><ArrowRight/></button></div></dialog>
   <section class="stay-cta"><div class="container cta-inner"><div><span class="eyebrow">Ready when you are</span><h2>Ask about {stay.name}.<br/><em>We reply on WhatsApp.</em></h2></div><a class="button button-light" href={wa} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp<MessageCircle size={18}/></a></div></section>
 </Layout>

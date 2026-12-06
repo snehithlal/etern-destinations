@@ -1,8 +1,8 @@
 export const site = {
   name: 'Etern Destinations',
   tagline: 'A slower kind of stay.',
-  region: 'Wayanad, Kerala',
-  description: 'Discover Etern Destinations, a cottage retreat in Wayanad, Kerala. Explore the stay, find inspiration for your visit, and get in touch.',
+  region: 'Kerala, India',
+  description: 'Discover Etern Destinations, homestays in Kerala, including AIVA Hillstay in Wayanad and Etern Home Stay in Kochi. Browse the stays and enquire on WhatsApp.',
   // Replace null with owner-verified values. Missing channels are hidden.
   phone: null as string | null, // International format, e.g. +91 followed by 10 digits.
   whatsapp: null as string | null, // Digits only, including country code.
@@ -16,7 +16,7 @@ export const site = {
 
 export const nav = [
   { label: 'Our stays', path: '/#stays' },
-  { label: 'Explore Wayanad', path: '/explore/' },
+  { label: 'Contact', path: '/contact/' },
 ];
 
 export function href(path: string) {

@@ -1,18 +1,6 @@
 # Image and font sources
 
-All included photographs are temporary design inspiration, not photographs of Etern Destinations. Replace them before public commercial launch and review the relevant source license. No ownership or exclusive rights are asserted.
-
-| Local file | Source reference |
-| --- | --- |
-| `hills.jpg` | [Pexels: misty tea plantations at sunrise, 33361362](https://www.pexels.com/photo/scenic-view-of-misty-tea-plantations-at-sunrise-33361362/) |
-| `tea.jpg` | [Pexels: tea plantations in Munnar, 29023410](https://www.pexels.com/photo/scenic-tea-plantations-in-munnar-kerala-29023410/) |
-| `morning.jpg` | [Pexels: tea plantation and forested valley, 17928232](https://www.pexels.com/photo/tea-plantation-and-forested-valley-17928232/) |
-| `cottage.jpg` | Unsplash image ID `photo-1449158743715-0a90ebb6d2d8`: cabin in woods |
-| `room.jpg` | Unsplash image ID `photo-1611892440504-42a792e24d32`: bedroom interior |
-| `forest.jpg` | Unsplash image ID `photo-1448375240586-882707db888b`: forest |
-| `public/social.jpg` | Copy of the hills inspiration image; replace with approved social artwork |
-
-The Munnar landscape images are mood-board placeholders from elsewhere in Kerala, not asserted to be Wayanad or the property's view. The cabin/room/forest photographs are also generic inspiration.
+Stay photographs are supplied by the owner. Place photographs are from Wikimedia Commons (see below). Review each licence before commercial launch.
 
 License references: [Pexels](https://www.pexels.com/license/), [Unsplash](https://unsplash.com/license).
 
@@ -47,5 +35,5 @@ Contact numbers/timings on the Explore page come from public DTPC Wayanad and Ke
 
 ## Home hero and stay photos
 
-- `src/assets/images/hero-forest.jpg`: Dinesh Valke, CC BY-SA 2.0, [Lakkidi View Point](https://commons.wikimedia.org/wiki/File:..._Lakkidi_View_Point_(49105775757).jpg). Wayanad forest, used as the home hero.
+- Home hero uses the owner-supplied Etern Home Stay bedroom photo.
 - `src/assets/images/stays/`: owner-supplied photographs of Etern Home Stay and an Etern Architects render of AIVA Hillstay, from the owner's folder (Dec 2026). Replace the AIVA render with real photographs when available.

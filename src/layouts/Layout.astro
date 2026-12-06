@@ -7,8 +7,8 @@ import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, href } from '../data/site';
-interface Props { title: string; description?: string; overlay?: boolean; }
-const { title, description = site.description, overlay = false } = Astro.props;
+interface Props { title: string; description?: string; overlay?: boolean; schemaExtra?: Record<string, unknown>; }
+const { title, description = site.description, overlay = false, schemaExtra } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: new URL(href('/'), Astro.site).href, description, inLanguage: 'en-IN' };
 ---
@@ -23,9 +23,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: sit
     <link rel="sitemap" href={href('/sitemap-index.xml')}/>
     <meta property="og:type" content="website"/><meta property="og:locale" content="en_IN"/><meta property="og:site_name" content={site.name}/>
     <meta property="og:title" content={`${title} | ${site.name}`}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
-    <meta property="og:image" content={new URL(href('/social.jpg'), Astro.site)}/><meta property="og:image:alt" content="Green hills — Etern Destinations inspiration photograph"/>
+    <meta property="og:image" content={new URL(href('/social.jpg'), Astro.site)}/><meta property="og:image:alt" content="A warm brick-walled bedroom at Etern Home Stay"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}/>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaExtra ? [schema, schemaExtra] : schema).replace(/</g, '\\u003c')}/>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

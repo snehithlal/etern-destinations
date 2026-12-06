@@ -6,7 +6,7 @@ test('pages load with images, no overflow and no accessibility violations', asyn
   page.on('pageerror', error => errors.push(error.message));
   // Audit final colours, not frames captured halfway through an entrance fade.
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const route of ['/', '/stays/aiva-hillstay/', '/stays/etern-home-stay/', '/explore/', '/contact/', '/privacy/']) {
+  for (const route of ['/', '/stays/aiva-hillstay/', '/stays/etern-home-stay/', '/contact/', '/privacy/']) {
     await page.goto(route);
     await expect(page.locator('h1')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
@@ -21,7 +21,7 @@ test('pages load with images, no overflow and no accessibility violations', asyn
 
 test('stay gallery lightbox works with keyboard and restores focus', async ({ page }) => {
   await page.goto('/stays/etern-home-stay/');
-  await expect(page.locator('.gallery-grid figure')).toHaveCount(13);
+  await expect(page.locator('.gallery-open')).toHaveCount(13);
   const first = page.locator('.gallery-open').first();
   await first.click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -42,8 +42,8 @@ test('mobile navigation opens and closes using Escape', async ({ page }, testInf
   await page.keyboard.press('Escape');
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).not.toBeVisible();
   await menu.click();
-  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Explore Wayanad' }).click();
-  await expect(page).toHaveURL(/\/explore\//);
+  await page.getByRole('navigation', { name: 'Mobile navigation' }).getByRole('link', { name: 'Our stays' }).click();
+  await expect(page).toHaveURL(/#stays/);
 });
 
 test('core property content works without JavaScript', async ({ browser }) => {
@@ -51,6 +51,6 @@ test('core property content works without JavaScript', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/stays/aiva-hillstay/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Explore Wayanad', exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Our stays', exact: true }).first()).toBeVisible();
   await context.close();
 });
