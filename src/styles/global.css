@@ -369,3 +369,22 @@ p { margin-bottom: 22px; }
   .header-overlay { position: relative; background: var(--forest); }
   .gallery-filters { display: none; }
 }
+
+/* Explore: places */
+.places > h2 { margin: 12px 0 10px; }
+.places > .lead { margin-bottom: 44px; }
+.place-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 44px; }
+.place-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #dfe3d3; }
+.place-img img { width: 100%; height: 100%; object-fit: cover; }
+.place-type { position: absolute; top: 14px; left: 14px; background: var(--cream); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; }
+.place-card h3 { margin: 22px 0 10px; font-size: 30px; }
+.place-card p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+.place-meta { display: flex; gap: 8px; align-items: flex-start; font-size: 13px !important; }
+.place-meta svg, .place-contact svg { flex: none; margin-top: 3px; }
+.place-contact { list-style: none; padding: 0; margin: 14px 0 10px; display: grid; gap: 6px; font-size: 14px; }
+.place-contact li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.place-contact a { text-decoration: underline; text-underline-offset: 3px; min-height: 24px; }
+.place-contact span { color: var(--muted); font-size: 12px; }
+.credit { font-size: 11px; color: var(--muted); }
+.credit a { text-decoration: underline; }
+@media (max-width: 760px) { .place-grid { grid-template-columns: 1fr; gap: 48px; } .place-card p { font-size: 16px; } .place-meta { font-size: 15px !important; } .place-contact { font-size: 16px; } }

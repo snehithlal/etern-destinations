@@ -27,3 +27,20 @@ License references: [Pexels](https://www.pexels.com/license/), [Unsplash](https:
 ## Updating this register
 
 Record the source/photographer, publication rights and replacement date for the owner's real photographs. Avoid borrowing photographs from the reference cottage website or other accommodation listings.
+
+## Explore Wayanad place photos (Wikimedia Commons)
+
+Real photographs of the named places, used under the licences shown. Credit lines are rendered on `/explore/`; keep them.
+
+| Local file (`src/assets/images/places/`) | Author, licence, source |
+| --- | --- |
+| `soochipara.jpg` | Shveta.js, CC BY-SA 4.0, [File:Wayand-soochipara waterfalls.jpg](https://commons.wikimedia.org/wiki/File:Wayand-soochipara_waterfalls.jpg) |
+| `meenmutty.jpg` | Anil R.V, CC BY-SA 3.0, [File:Meenmutty Waterfalls III - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Meenmutty_Waterfalls_III_-_panoramio.jpg) |
+| `chembra.jpg` | Tanuja R Y, CC BY-SA 3.0, [File:Chembra Peak, Wayanad.JPG](https://commons.wikimedia.org/wiki/File:Chembra_Peak,_Wayanad.JPG) |
+| `cheengeri.jpg` | Vinayaraj, CC BY-SA 4.0, [Banasura hills from Pulinjal](https://commons.wikimedia.org/wiki/File:Banasura_hills_from_View_Point_Wayanad_Resort,_Pulinjal_(19).jpg) (illustrative Wayanad hills, not the Cheengeri summit) |
+| `edakkal.jpg` | Ingo Mehling, CC BY-SA 4.0, [File:Edakkal Caves - Petroglyphs - 1.jpg](https://commons.wikimedia.org/wiki/File:Edakkal_Caves_-_Petroglyphs_-_1.jpg) |
+| `muthanga.jpg` | Shivsharan Trasi, CC BY-SA 4.0, [File:Elephants graze in Wayanad, Kerala.jpg](https://commons.wikimedia.org/wiki/File:Elephants_graze_in_Wayanad,_Kerala.jpg) |
+| `banasura.jpg` | Athulvis, CC BY-SA 4.0, [File:Banasura sagar dam 22.jpg](https://commons.wikimedia.org/wiki/File:Banasura_sagar_dam_22.jpg) |
+| `canopy.jpg` | Shivsharan Trasi, CC BY-SA 4.0, [File:Moist Deciduous Forest - Wayanad, Kerala.jpg](https://commons.wikimedia.org/wiki/File:Moist_Deciduous_Forest_-_Wayanad,_Kerala.jpg) |
+
+Contact numbers/timings on the Explore page come from public DTPC Wayanad and Kerala Tourism listings; re-verify periodically (see `src/data/places.ts`).
