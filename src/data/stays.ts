@@ -18,7 +18,7 @@ import h73 from '../assets/images/stays/home-73.jpg';
 export type StayPhoto = { src: ImageMetadata; alt: string; caption: string; category: string };
 export type Stay = {
   slug: string; name: string; place: string; address: string; tagline: string; summary: string;
-  description: string[]; highlights: string[]; hero: StayPhoto; gallery: StayPhoto[]; note?: string;
+  description: string[]; highlights: string[]; specs: string; details: [string, string][]; hero: StayPhoto; gallery: StayPhoto[]; note?: string;
 };
 
 const homeStay: StayPhoto[] = [
@@ -44,6 +44,8 @@ export const stays: Stay[] = [
     summary: 'A timber-framed A-frame hill cabin among palms and forest, in the Sulthan Bathery side of Wayanad.',
     description: ['AIVA Hillstay is an A-frame cabin set in the green hills of Cheeral, near Sulthan Bathery, close to Edakkal Caves, Muthanga and other Wayanad sights.', 'The images shown are architectural renders of the cabin. Photographs of the finished stay will be added. Please ask us on WhatsApp for current availability and details.'],
     highlights: ['Cheeral, Sulthan Bathery', 'A-frame hill cabin', 'Parking on site'],
+    specs: 'A-frame hill cabin · Parking on site · Cheeral, Sulthan Bathery',
+    details: [['Type', 'A-frame hill cabin'], ['Location', 'Cheeral, Sulthan Bathery, Wayanad'], ['Parking', 'On site'], ['Arrival & departure', 'Times confirmed on enquiry']],
     hero: { src: aiva1, alt: 'Architectural render of an A-frame cabin with a tiled roof among palm trees', caption: 'AIVA Hillstay (design render)', category: 'The cabin' },
     gallery: [{ src: aiva1, alt: 'Architectural render of an A-frame cabin with a tiled roof among palm trees', caption: 'AIVA Hillstay (design render)', category: 'The cabin' }],
     note: 'Design render by Etern Architects. Real photographs coming soon.',
@@ -54,6 +56,8 @@ export const stays: Stay[] = [
     summary: 'A warm brick-and-concrete residence with jali screens, balcony views and quiet rooms in Kalamassery.',
     description: ['Etern Home Stay is the second-floor stay in a handsome terracotta-brick residence in Santhigiri, Kalamassery. Jali screens filter the light, rooms are calm and warm, and the balcony looks over greenery.', 'Ask us on WhatsApp about rooms, availability and how to reach us.'],
     highlights: ['Santhigiri, Kalamassery', 'Second floor, 13/351E', 'Balcony with green views'],
+    specs: 'Second-floor stay · Balcony with green views · Kalamassery, Kochi',
+    details: [['Type', 'Second-floor home stay'], ['Location', 'Santhigiri, Kalamassery, Kochi'], ['Outdoor space', 'Balcony with green views'], ['Arrival & departure', 'Times confirmed on enquiry']],
     hero: homeStay[0], gallery: homeStay,
   },
 ];

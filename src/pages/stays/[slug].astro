@@ -30,6 +30,8 @@ const faqs = [
       <h2>{stay.tagline}</h2>
       <ul class="stay-facts">{stay.highlights.map((h) => <li>{h}</li>)}</ul>
       {stay.description.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+      <h3 class="stay-subhead">Details</h3>
+      <dl class="stay-details">{stay.details.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <h3 class="stay-subhead">Location</h3>
       <p class="place-meta"><MapPin size={16}/> {stay.address}</p>
       <a class="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stay.name + ', ' + stay.address)}`} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={18}/></a>

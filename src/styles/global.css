@@ -439,3 +439,13 @@ p { margin-bottom: 22px; }
 .stay-contact { background: #e9ebdf; border-radius: 16px; padding: 30px; display: grid; gap: 12px; }
 .stay-contact h3 { font-size: 30px; margin: 0; }
 .stay-contact-actions { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 8px; }
+
+.stay-details { margin: 0 0 8px; display: grid; }
+.stay-details div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.stay-details dt { color: var(--muted); }
+.stay-details dd { margin: 0; }
+.footer-find { margin-top: 26px; display: grid; gap: 4px; }
+.footer-find .eyebrow { margin-bottom: 8px; display: block; }
+.footer-find p { margin: 0 0 8px; font-size: 12px; }
+.footer-find a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .stay-details div { grid-template-columns: 1fr; gap: 2px; font-size: 15px; } .footer-find p { font-size: 13px; } }
