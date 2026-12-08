@@ -80,8 +80,10 @@ test('enquiry panel builds the WhatsApp message from the visitor’s choices', a
   await expect(panel).not.toBeVisible();
 });
 
-test('home gallery filters photographs and the viewer follows the filter', async ({ page }) => {
+test('home gallery shows every stay, filters photographs and the viewer follows the filter', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('#gallery .photo')).toHaveCount(14);
+  await expect(page.locator('#gallery').getByRole('heading', { name: 'AIVA Hillstay' })).toBeVisible();
   await page.getByRole('button', { name: 'Rooms', exact: true }).click();
   const shown = page.locator('.masonry .photo:visible');
   await expect(shown).toHaveCount(4);

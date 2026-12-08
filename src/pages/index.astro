@@ -10,11 +10,14 @@ import { href } from '../data/site';
 import { stays, enquiryUrl, type Category } from '../data/stays';
 
 const categories: Category[] = ['Rooms', 'Balcony & sky', 'The building'];
-// Photographs only: design renders stay on their own stay page.
-const photos = stays.flatMap((stay) => stay.gallery).filter((photo) => !photo.render);
-// Interleave the categories so the unfiltered view feels varied.
-const groups = categories.map((category) => photos.filter((photo) => photo.category === category));
-const mixed = Array.from({ length: Math.max(...groups.map((g) => g.length)) }, (_, i) => groups.map((g) => g[i]).filter(Boolean)).flat();
+// Every image of every stay appears here, grouped by stay. Renders carry their own label.
+const galleries = stays.map((stay) => {
+  const groups = categories.map((category) => stay.gallery.filter((photo) => photo.category === category));
+  // Interleave the categories so the unfiltered view feels varied.
+  const photos = Array.from({ length: Math.max(...groups.map((g) => g.length)) }, (_, i) => groups.map((g) => g[i]).filter(Boolean)).flat();
+  const real = photos.filter((photo) => !photo.render).length;
+  return { stay, photos, filters: categories.filter((_, i) => groups[i].length), full: real > 3, awaiting: real === 0 };
+}).sort((a, b) => b.photos.length - a.photos.length);
 ---
 <Layout title="Homestays in Kerala" overlay>
   <section class="hero" aria-labelledby="hero-title">
@@ -56,38 +59,56 @@ const mixed = Array.from({ length: Math.max(...groups.map((g) => g.length)) }, (
 
   <section id="gallery" class="gallery-band section" aria-labelledby="gallery-title">
     <div class="container">
-      <div class="gallery-head">
-        <div>
-          <h2 id="gallery-title">Gallery</h2>
-          <p>Real photographs from Etern Home Stay, Kochi. Only light and colour are adjusted.</p>
+      <h2 id="gallery-title">Gallery</h2>
+      <p class="gallery-intro">Photographs are of the real places, with only light and colour adjusted. Anything marked “Design render” is a drawing.</p>
+      {galleries.map(({ stay, photos, filters, full, awaiting }) => (
+        <div class="gallery-group" data-gallery-group style={`--accent:${stay.theme.accent};--tint:${stay.theme.tint}`}>
+          <div class="gallery-head">
+            <div>
+              <h3>{stay.name}</h3>
+              <a class="text-link" href={href(`/stays/${stay.slug}/`)}>{stay.place} <ArrowUpRight size={17}/></a>
+            </div>
+            {full && filters.length > 1 && (
+              <div class="filters" role="group" aria-label={`Filter ${stay.name} photographs`}>
+                <button type="button" aria-pressed="true" data-filter="">All</button>
+                {filters.map((category) => <button type="button" aria-pressed="false" data-filter={category}>{category}</button>)}
+              </div>
+            )}
+          </div>
+          <div class={full ? 'masonry' : 'gallery-few'}>
+            {photos.map((photo) => <Photo photo={photo} sizes={full ? '(min-width: 1100px) 24vw, (min-width: 600px) 32vw, 48vw' : '(min-width: 700px) 60vw, 100vw'}/>)}
+            {awaiting && (
+              <div class="coming-soon">
+                <p>Photographs of the finished stay are coming soon.</p>
+                <a class="button button-outline" href={enquiryUrl(stay)} data-enquire={stay.slug} target="_blank" rel="noopener noreferrer">Ask the host<span class="sr-only"> about {stay.name}</span></a>
+              </div>
+            )}
+          </div>
         </div>
-        <div class="filters" role="group" aria-label="Filter photographs">
-          <button type="button" aria-pressed="true" data-filter="">All</button>
-          {categories.map((category) => <button type="button" aria-pressed="false" data-filter={category}>{category}</button>)}
-        </div>
-      </div>
-      <div class="masonry">{mixed.map((photo) => <Photo photo={photo} sizes="(min-width: 1000px) 24vw, (min-width: 700px) 32vw, 48vw"/>)}</div>
-      <a class="text-link" href={href('/stays/etern-home-stay/')}>See the Kochi stay <ArrowUpRight size={18}/></a>
+      ))}
     </div>
   </section>
   <StayCTA/>
   <Lightbox/>
 </Layout>
 <script>
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-  const photos = Array.from(document.querySelectorAll<HTMLElement>('.masonry .photo'));
-  buttons.forEach((button) => button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-    photos.forEach((photo) => {
-      photo.classList.remove('reveal', 'is-visible');
-      photo.hidden = Boolean(filter) && photo.dataset.category !== filter;
-    });
-    // Fade the matching photographs in, one after another.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    photos.filter((photo) => !photo.hidden).forEach((photo, i) => photo.animate(
-      [{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }],
-      { duration: 380, delay: Math.min(i, 8) * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
-    ));
-  }));
+  // Each stay's gallery filters on its own.
+  document.querySelectorAll<HTMLElement>('[data-gallery-group]').forEach((group) => {
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const photos = Array.from(group.querySelectorAll<HTMLElement>('.photo'));
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      photos.forEach((photo) => {
+        photo.classList.remove('reveal', 'is-visible');
+        photo.hidden = Boolean(filter) && photo.dataset.category !== filter;
+      });
+      // Fade the matching photographs in, one after another.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      photos.filter((photo) => !photo.hidden).forEach((photo, i) => photo.animate(
+        [{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }],
+        { duration: 380, delay: Math.min(i, 8) * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
+      ));
+    }));
+  });
 </script>

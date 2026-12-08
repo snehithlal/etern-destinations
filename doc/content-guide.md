@@ -25,9 +25,8 @@ Do not invent capacity, prices, food, pet rules, Wi-Fi, accessibility, check-in 
 1. Use real photographs of the property, with permission to publish them. Ask anyone recognisable in them.
 2. Put the file in `src/assets/images/stays/`. A long edge of about 2400 px is enough.
 3. Import it in `src/data/stays.ts` and add one line to the stay's `gallery`, with `alt`, `caption`, `category` and `chapter`.
-4. The home page gallery shows every photograph that is not marked `render: true`. Its caption says only light and colour are adjusted, so keep that true.
-5. For AIVA Hillstay, add its photographs, replace `hero`, and add chapters. The photo story appears once the stay has more than one image.
-6. The home gallery caption and its closing link name the Kochi stay. Update them in `src/pages/index.astro` when AIVA photographs arrive.
+4. The home page gallery shows every image of every stay, grouped by stay. Renders carry a "Design render" label. Its introduction says only light and colour are adjusted, so keep that true.
+5. For AIVA Hillstay, add its photographs, replace `hero`, and add chapters. The photo story appears once the stay has more than one image. The "coming soon" tile disappears with the first real photograph, and filters appear after the fourth.
 
 The cover photograph is set in `src/data/photos.ts`.
 

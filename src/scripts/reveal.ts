@@ -1,7 +1,7 @@
 // Unveil photographs and lift content as it scrolls into view. Everything stays visible
 // without JavaScript or when the visitor prefers reduced motion.
 const selector = [
-  '.section h2', '.gallery-head p', '.stay-card', '.photo', '.chapter header',
+  '.section h2', '.gallery-intro', '.gallery-head', '.coming-soon', '.stay-card', '.photo', '.chapter header',
   '.amenity-group', '.ask', '.location-inner', '.place-card', '.cta-inner', '.stay-contact',
 ].join(',');
 

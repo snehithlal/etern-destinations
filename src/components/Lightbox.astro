@@ -16,8 +16,9 @@ import { X, ArrowLeft, ArrowRight } from '@lucide/astro';
   const caption = dialog?.querySelector('#lightbox-caption');
   const count = dialog?.querySelector('[data-count]');
   const all = Array.from(document.querySelectorAll<HTMLAnchorElement>('.gallery-open'));
-  // Respect the gallery filter: only step through photographs that are showing.
-  const visible = () => all.filter((link) => !link.closest('[hidden]'));
+  // Step only through photographs that are showing, within the same stay's gallery.
+  let group: Element | null = null;
+  const visible = () => all.filter((link) => !link.closest('[hidden]') && link.closest('[data-gallery-group]') === group);
   let current = 0;
   let opener: HTMLAnchorElement | undefined;
   function show(index: number) {
@@ -36,6 +37,7 @@ import { X, ArrowLeft, ArrowRight } from '@lucide/astro';
     if (!dialog?.showModal) return;
     event.preventDefault();
     opener = link;
+    group = link.closest('[data-gallery-group]');
     show(visible().indexOf(link));
     dialog.showModal();
     document.documentElement.classList.add('modal-open');
