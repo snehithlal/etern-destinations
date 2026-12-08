@@ -6,14 +6,22 @@ import { site, contactLinks, href } from '../data/site';
 import { stays, enquiryUrl } from '../data/stays';
 const contactIcon = (label: string) => label === 'Call us' ? Phone : label === 'Email us' ? Mail : MessageCircle;
 ---
-<Layout title="Plan your stay" description="Get in touch with Etern Destinations to plan your stay. Confirm availability, guest requirements, location and booking terms with the host.">
-  <PageHeading label="LET’S MAKE A LITTLE SPACE" title="Your slower days start here." description="Tell us when you’d like to visit, who’s coming along, and what would make your stay feel right."/>
-  <section class="container contact-layout">
-    <div class="contact-panel"><span class="eyebrow">GET IN TOUCH</span><h2>A conversation,<br/><em>then a getaway.</em></h2><p>Contact the host to ask about dates and the details that matter to you. An enquiry is a conversation, not a confirmed reservation.</p>
-      {contactLinks.length > 0 && <div class="contact-options">{contactLinks.map((link) => { const Icon = contactIcon(link.label); return <a class="contact-option" href={link.url}><Icon size={22}/><span>{link.label}</span><ArrowUpRight size={18}/></a>; })}</div>}
-      {site.bookingUrl && <a class="button" href={site.bookingUrl}>Check availability <ArrowUpRight size={18}/></a>}
-    </div>
-    <div class="stay-contacts">{stays.map((stay) => <article class="stay-contact"><span class="eyebrow">{stay.place.toUpperCase()}</span><h3>{stay.name}</h3><p class="place-meta"><MapPin size={16}/> {stay.address}</p><div class="stay-contact-actions"><a class="button" href={enquiryUrl(stay)} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Enquire on WhatsApp</a><a class="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stay.name + ', ' + stay.address)}`} target="_blank" rel="noopener noreferrer">Directions <ArrowUpRight size={17}/></a><a class="text-link" href={href(`/stays/${stay.slug}/`)}>View stay <ArrowUpRight size={17}/></a></div></article>)}</div>
+<Layout title="Plan your stay" description="Get in touch with Etern Destinations to plan your stay. Send your dates and questions to the host on WhatsApp.">
+  <PageHeading title="Plan your stay" description="Choose a stay, add your dates and questions, and send it on WhatsApp. An enquiry is a conversation, not a confirmed booking."/>
+  <section class="container contact-layout" aria-label="Our stays">
+    {stays.map((stay) => <article class="stay-contact" style={`--accent:${stay.theme.accent};--tint:${stay.theme.tint}`}>
+      <h2>{stay.name}</h2>
+      <p class="stay-place"><MapPin size={16}/> {stay.address}</p>
+      <div class="actions">
+        <a class="button button-accent" href={enquiryUrl(stay)} data-enquire={stay.slug} target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Enquire on WhatsApp</a>
+        <a class="text-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stay.name + ', ' + stay.address)}`} target="_blank" rel="noopener noreferrer">Directions <ArrowUpRight size={17}/></a>
+        <a class="text-link" href={href(`/stays/${stay.slug}/`)}>View stay</a>
+      </div>
+    </article>)}
   </section>
-  <section class="container section-space contact-checklist"><span class="eyebrow">WHEN YOU GET IN TOUCH</span><h2>A few details help.</h2><div class="facts-grid"><article><span class="number">01</span><h3>Your dates</h3><p>Preferred arrival, departure, and whether your plans are flexible.</p></article><article><span class="number">02</span><h3>Your people</h3><p>Number of adults and children, and any accessibility requirements.</p></article><article><span class="number">03</span><h3>Your questions</h3><p>Meals, facilities, pets, getting here, or anything else you’d like to confirm.</p></article></div></section>
+  {(contactLinks.length > 0 || site.bookingUrl) && <section class="container contact-options" aria-label="Other ways to reach us">
+    {contactLinks.map((link) => { const Icon = contactIcon(link.label); return <a class="contact-option" href={link.url}><Icon size={22}/><span>{link.label}</span><ArrowUpRight size={18}/></a>; })}
+    {site.bookingUrl && <a class="button" href={site.bookingUrl}>Check availability <ArrowUpRight size={18}/></a>}
+  </section>}
+  <div class="contact-end"></div>
 </Layout>

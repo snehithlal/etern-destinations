@@ -54,3 +54,37 @@ test('core property content works without JavaScript', async ({ browser }) => {
   await expect(page.getByRole('link', { name: 'Our stays', exact: true }).first()).toBeVisible();
   await context.close();
 });
+
+test('enquiry panel builds the WhatsApp message from the visitor’s choices', async ({ page }) => {
+  await page.goto('/stays/etern-home-stay/');
+  await page.getByRole('link', { name: 'Wi-Fi' }).click();
+  const panel = page.getByRole('dialog', { name: 'Enquire on WhatsApp' });
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('radio', { name: 'Home Stay, Kochi' })).toBeChecked();
+  await expect(panel.getByRole('checkbox', { name: 'Wi-Fi' })).toBeChecked();
+  await panel.getByLabel('Check-in', { exact: true }).fill('2030-01-10');
+  await panel.getByLabel('Check-out', { exact: true }).fill('2030-01-12');
+  await panel.getByRole('combobox', { name: 'Guests' }).selectOption('2');
+  await panel.getByLabel('Add your own message (optional)').fill('We arrive late & travel by train.');
+  const send = panel.getByRole('link', { name: 'Open WhatsApp' });
+  const message = new URL((await send.getAttribute('href'))!).searchParams.get('text');
+  expect(message).toContain('Etern Home Stay');
+  expect(message).toContain('Check-in: 10 Jan 2030');
+  expect(message).toContain('Check-out: 12 Jan 2030');
+  expect(message).toContain('Guests: 2');
+  expect(message).toContain('Wi-Fi');
+  expect(message).toContain('We arrive late & travel by train.');
+  const results = await new AxeBuilder({ page }).include('#enquiry').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(results.violations).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(panel).not.toBeVisible();
+});
+
+test('home gallery filters photographs and the viewer follows the filter', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Rooms', exact: true }).click();
+  const shown = page.locator('.masonry .photo:visible');
+  await expect(shown).toHaveCount(4);
+  await shown.first().locator('a').click();
+  await expect(page.locator('.lightbox [data-count]')).toHaveText('1 of 4');
+});

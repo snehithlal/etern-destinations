@@ -1,8 +1,10 @@
 ---
 import Brand from './Brand.astro';
 import { nav, href, site } from '../data/site';
-import { ArrowUpRight, Menu, X } from '@lucide/astro';
-const { overlay = false } = Astro.props;
+import { enquiryUrl, stays } from '../data/stays';
+import { Menu, X, MessageCircle } from '@lucide/astro';
+const { overlay = false, enquire = '' } = Astro.props;
+const wa = enquiryUrl(stays.find((stay) => stay.slug === enquire));
 ---
 <header class:list={['site-header', { 'header-overlay': overlay }]}>
   <div class="header-inner">
@@ -10,13 +12,14 @@ const { overlay = false } = Astro.props;
     <nav aria-label="Main navigation" class="desktop-nav">
       {nav.map(item => <a href={href(item.path)} aria-current={Astro.url.pathname === href(item.path) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
-    <a class="button header-cta" href={site.bookingUrl || href('/contact/')}>{site.bookingUrl ? 'Book your stay' : 'Plan your stay'}<ArrowUpRight size={16}/></a>
+    {site.bookingUrl
+      ? <a class="button header-cta" href={site.bookingUrl}>Book your stay</a>
+      : <a class="button header-cta" href={wa} data-enquire={enquire} target="_blank" rel="noopener noreferrer"><MessageCircle size={16}/> Enquire</a>}
     <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><Menu class="menu-open"/><X class="menu-close"/></button>
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
     <a href={href('/')}>Home</a>
     {nav.map(item => <a href={href(item.path)} aria-current={Astro.url.pathname === href(item.path) ? 'page' : undefined}>{item.label}</a>)}
-    <a href={href('/contact/')}>Plan your stay <ArrowUpRight size={18}/></a>
   </nav>
 </header>
 <script>

@@ -1,5 +1,5 @@
 ---
-import { href, site } from '../data/site';
-import { ArrowUpRight } from '@lucide/astro';
+import { MessageCircle } from '@lucide/astro';
+import { enquiryUrl } from '../data/stays';
 ---
-<section class="stay-cta"><div class="container cta-inner"><div><span class="eyebrow">Leave a little room for quiet</span><h2>The hills are calling.<br/><em>Take your time answering.</em></h2></div><a class="button button-light" href={site.bookingUrl || href('/contact/')}>{site.bookingUrl ? 'Check availability' : 'Plan your stay'}<ArrowUpRight size={18}/></a></div></section>
+<section class="stay-cta"><div class="container cta-inner"><div><h2>Planning a visit?</h2><p>Send your dates and questions. The host replies on WhatsApp.</p></div><a class="button button-light" href={enquiryUrl()} data-enquire="" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Enquire on WhatsApp</a></div></section>

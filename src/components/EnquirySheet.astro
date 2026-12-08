@@ -1,0 +1,111 @@
+---
+import { X, MessageCircle } from '@lucide/astro';
+import { site } from '../data/site';
+import { stays, enquiryMessage, enquiryUrl } from '../data/stays';
+const options = stays.map((stay) => ({ slug: stay.slug, intro: enquiryMessage(stay), ask: stay.askAbout }));
+const questions = [...new Set(stays.flatMap((stay) => stay.askAbout))];
+const current = stays.find((stay) => Astro.url.pathname.includes(`/stays/${stay.slug}/`)) ?? stays[0];
+---
+<dialog class="sheet" id="enquiry" aria-labelledby="enquiry-title" data-number={site.whatsapp ?? ''} data-default={current.slug} data-stays={JSON.stringify(options)}>
+  <div class="sheet-head">
+    <h2 id="enquiry-title">Enquire on WhatsApp</h2>
+    <button type="button" class="icon-button" data-sheet-close aria-label="Close enquiry"><X size={20}/></button>
+  </div>
+  <div class="sheet-body">
+    <fieldset>
+      <legend>Which stay?</legend>
+      <div class="choices">{stays.map((stay) => <label class="choice"><input type="radio" name="stay" value={stay.slug}/><span>{stay.shortName}</span></label>)}</div>
+    </fieldset>
+    <div class="field-row">
+      <label class="field"><span>Check-in</span><input type="date" name="from"/></label>
+      <label class="field"><span>Check-out</span><input type="date" name="to"/></label>
+    </div>
+    <label class="field"><span>Guests</span>
+      <select name="guests"><option value="">Not sure yet</option>{['1', '2', '3', '4', '5', '6', '7', '8', '9 or more'].map((n) => <option value={n}>{n}</option>)}</select>
+    </label>
+    <fieldset>
+      <legend>Anything to ask about?</legend>
+      <div class="choices">{questions.map((q) => <label class="choice" data-question={q}><input type="checkbox" name="ask" value={q}/><span>{q}</span></label>)}</div>
+    </fieldset>
+    <label class="field"><span>Add your own message (optional)</span><textarea name="note" rows="3" maxlength="500" placeholder="We are arriving by train, travelling with parents…"></textarea></label>
+    <div class="message-preview"><span>Your message</span><p data-preview>{enquiryMessage(current)}</p></div>
+  </div>
+  <div class="sheet-foot">
+    <a class="button button-block" data-send href={enquiryUrl(current)} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Open WhatsApp</a>
+    <p>Nothing is sent until you press send in WhatsApp.</p>
+    {!site.whatsapp && !site.live && <p class="sheet-warning">Preview: the host’s number is not set yet, so WhatsApp will ask you to pick a contact.</p>}
+  </div>
+</dialog>
+<script>
+  const sheet = document.querySelector<HTMLDialogElement>('#enquiry');
+  if (sheet?.showModal) {
+    const stays: { slug: string; intro: string; ask: string[] }[] = JSON.parse(sheet.dataset.stays || '[]');
+    const field = <T extends HTMLElement>(selector: string) => sheet.querySelector<T>(selector)!;
+    const from = field<HTMLInputElement>('[name="from"]');
+    const to = field<HTMLInputElement>('[name="to"]');
+    const guests = field<HTMLSelectElement>('[name="guests"]');
+    const note = field<HTMLTextAreaElement>('[name="note"]');
+    const preview = field<HTMLElement>('[data-preview]');
+    const send = field<HTMLAnchorElement>('[data-send]');
+    const radios = Array.from(sheet.querySelectorAll<HTMLInputElement>('[name="stay"]'));
+    const questions = Array.from(sheet.querySelectorAll<HTMLElement>('[data-question]'));
+    let opener: HTMLElement | null = null;
+
+    const iso = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const readable = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const selected = () => stays.find((stay) => stay.slug === radios.find((radio) => radio.checked)?.value) ?? stays[0];
+
+    function update() {
+      const stay = selected();
+      // Offer only the questions that make sense for this stay.
+      questions.forEach((label) => {
+        const relevant = stay.ask.includes(label.dataset.question!);
+        label.hidden = !relevant;
+        if (!relevant) label.querySelector('input')!.checked = false;
+      });
+      from.min = iso(new Date());
+      const dayAfter = from.value ? new Date(`${from.value}T12:00:00`) : new Date();
+      if (from.value) dayAfter.setDate(dayAfter.getDate() + 1);
+      to.min = iso(dayAfter);
+      if (to.value && from.value && to.value <= from.value) to.value = '';
+      const asked = questions.filter((label) => label.querySelector('input')!.checked).map((label) => label.dataset.question!.toLowerCase().replace('wi-fi', 'Wi-Fi'));
+      const lines = [
+        stay.intro,
+        from.value && `Check-in: ${readable(from.value)}`,
+        to.value && `Check-out: ${readable(to.value)}`,
+        guests.value && `Guests: ${guests.value}`,
+        asked.length && `Could you tell me about: ${asked.join(', ')}?`,
+        note.value.trim(),
+      ].filter(Boolean);
+      const message = lines.join('\n');
+      preview.textContent = message;
+      send.href = `https://wa.me/${sheet!.dataset.number}?text=${encodeURIComponent(message)}`;
+    }
+
+    function open(slug: string, question: string, trigger: HTMLElement) {
+      opener = trigger;
+      const target = slug || sheet!.dataset.default;
+      radios.forEach((radio) => { radio.checked = radio.value === target; });
+      if (question) {
+        const input = questions.find((label) => label.dataset.question === question)?.querySelector('input');
+        if (input) input.checked = true;
+      }
+      update();
+      sheet!.showModal();
+      field<HTMLElement>('.sheet-body').scrollTop = 0;
+      document.documentElement.classList.add('modal-open');
+    }
+
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element).closest<HTMLElement>('[data-enquire]');
+      if (!trigger || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      open(trigger.dataset.enquire || '', trigger.dataset.ask || '', trigger);
+    });
+    sheet.addEventListener('input', update);
+    sheet.addEventListener('change', update);
+    field('[data-sheet-close]').addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', (event) => { if (event.target === sheet) sheet.close(); });
+    sheet.addEventListener('close', () => { document.documentElement.classList.remove('modal-open'); opener?.focus(); });
+  }
+</script>

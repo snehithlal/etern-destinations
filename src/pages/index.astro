@@ -1,35 +1,93 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowDown, ArrowUpRight, Leaf, Mountain, Sun, Compass } from '@lucide/astro';
+import { ArrowUpRight, MessageCircle } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import Lightbox from '../components/Lightbox.astro';
 import StayCTA from '../components/StayCTA.astro';
-import { heroPhoto, moments } from '../data/photos';
+import { heroPhoto } from '../data/photos';
 import { href } from '../data/site';
-import { stays } from '../data/stays';
+import { stays, enquiryUrl, type Category } from '../data/stays';
+
+const categories: Category[] = ['Rooms', 'Balcony & sky', 'The building'];
+// Photographs only: design renders stay on their own stay page.
+const photos = stays.flatMap((stay) => stay.gallery).filter((photo) => !photo.render);
+// Interleave the categories so the unfiltered view feels varied.
+const groups = categories.map((category) => photos.filter((photo) => photo.category === category));
+const mixed = Array.from({ length: Math.max(...groups.map((g) => g.length)) }, (_, i) => groups.map((g) => g[i]).filter(Boolean)).flat();
 ---
 <Layout title="Homestays in Kerala" overlay>
   <section class="hero" aria-labelledby="hero-title">
-    <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[640, 960, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-image"/>
+    <Image src={heroPhoto.src} alt={heroPhoto.alt} widths={[640, 960, 1440, 2000]} sizes="(max-width: 599px) 200vw, 100vw" loading="eager" fetchpriority="high" class="hero-image"/>
     <div class="hero-shade"></div>
     <div class="hero-copy container">
-      <span class="eyebrow hero-eyebrow"><span></span> KERALA, INDIA</span>
-      <h1 id="hero-title"><span class="line">Somewhere </span><span class="line">quieter.</span><br/><em><span class="line">Something </span><span class="line">more.</span></em></h1>
-      <p>Thoughtful homestays across Kerala. <br/>For slow mornings and the simple joy of being here.</p>
-      <a class="button button-light" href="#stays">Discover our stays <ArrowUpRight size={18}/></a>
+      <h1 id="hero-title"><span class="line"><span>Somewhere quieter.</span></span> <em class="line"><span>Something more.</span></em></h1>
+      <p>Homestays in Kochi and Wayanad, Kerala.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#stays">See the stays</a>
+        <a class="button button-ghost" href={enquiryUrl()} data-enquire="" target="_blank" rel="noopener noreferrer"><MessageCircle size={17}/> Enquire</a>
+      </div>
+      <span class="hero-caption">{heroPhoto.caption}</span>
     </div>
-    <div class="hero-bottom container"><span>LESS HURRY. MORE HERE.</span><a href="#welcome">A little further down <ArrowDown size={16}/></a><span>KOCHI &nbsp;·&nbsp; WAYANAD</span></div>
   </section>
-  <section id="welcome" class="intro section-space container">
-    <div class="intro-top"><span class="eyebrow"><span class="tiny-line"></span> A DIFFERENT RHYTHM</span><span class="section-index">01 / THE FEELING</span></div>
-    <div class="intro-grid"><h2>Some places ask you<br/>to do more.<br/><em>Here, just be.</em></h2><div class="intro-body"><p class="lead">Trade the everyday rush for a little space, a little green, and a slower kind of stay.</p><p>Welcome to Etern Destinations. A small collection of homestays, imagined around the things that make a getaway feel good: time together, fresh perspectives, and days without a packed itinerary.</p><a class="text-link" href="#stays">See our stays <ArrowUpRight size={18}/></a></div></div>
-  </section>
-  <section id="stays" class="container section-space"><span class="eyebrow">OUR STAYS</span><h2>Choose your place to settle in.</h2><div class="stay-tiles">{stays.map(stay => <a class="stay-tile" href={href(`/stays/${stay.slug}/`)}><Image src={stay.hero.src} alt={stay.hero.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy"/><div class="stay-tile-copy"><span class="eyebrow">{stay.place}</span><h3>{stay.name}</h3><p>{stay.specs}</p><span class="text-link">View stay &amp; gallery <ArrowUpRight size={18}/></span></div></a>)}</div></section>
-  <section class="moments section-space container">
-    <div class="section-heading"><div><span class="eyebrow">THE ART OF DOING A LITTLE LESS</span><h2>Little moments.<br/><em>Lasting memories.</em></h2></div><p>No checklist required. Just a few good reasons<br class="desktop-break"/> to give yourself a change of pace.</p></div>
-    <div class="moment-grid" role="region" aria-label="Little moments" tabindex="0">
-      {[{ photo: moments.bedroom, number: '01', title: 'Wake up slowly', text: 'Let the morning arrive on its own terms.' }, { photo: moments.balcony, number: '02', title: 'Follow the green', text: 'Find a little perspective along the way.' }, { photo: moments.sunset, number: '03', title: 'Stay in the moment', text: 'Make time for the people you came with.' }].map(item => <article class="moment-card"><div class="moment-image"><Image src={item.photo.src} alt={item.photo.alt} widths={[400, 640, 900]} sizes="(min-width: 900px) 30vw, (min-width: 600px) 45vw, 100vw"/><span>{item.number}</span></div><h3>{item.title}</h3><p>{item.text}</p></article>)}
+
+  <section id="stays" class="container section" aria-labelledby="stays-title">
+    <h2 id="stays-title">Two places to stay</h2>
+    <div class="stay-cards">
+      {stays.map((stay) => (
+        <article class="stay-card" style={`--accent:${stay.theme.accent};--tint:${stay.theme.tint}`}>
+          <a class="stay-card-link" href={href(`/stays/${stay.slug}/`)}>
+            <div class="stay-card-image">
+              <Image src={stay.hero.src} alt={stay.hero.alt} widths={[480, 800, 1200]} sizes="(min-width: 760px) 45vw, 100vw" loading="lazy" style={stay.heroPosition ? `object-position:${stay.heroPosition}` : undefined}/>
+              {stay.hero.render && <span class="render-tag">Design render</span>}
+            </div>
+            <h3>{stay.name}</h3>
+          </a>
+          <p class="stay-card-place">{stay.place}</p>
+          <p>{stay.tagline}</p>
+          <div class="actions">
+            <a class="button" href={href(`/stays/${stay.slug}/`)}>{stay.gallery.some((p) => !p.render) ? 'View photos' : 'View details'}</a>
+            <a class="button button-outline" href={enquiryUrl(stay)} data-enquire={stay.slug} target="_blank" rel="noopener noreferrer">Enquire<span class="sr-only"> about {stay.name}</span></a>
+          </div>
+        </article>
+      ))}
     </div>
-    <a class="text-link" href={href('/#stays')}>See our stays <ArrowUpRight size={18}/></a>
+  </section>
+
+  <section id="gallery" class="gallery-band section" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="gallery-head">
+        <div>
+          <h2 id="gallery-title">Gallery</h2>
+          <p>Real photographs from Etern Home Stay, Kochi. Only light and colour are adjusted.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter photographs">
+          <button type="button" aria-pressed="true" data-filter="">All</button>
+          {categories.map((category) => <button type="button" aria-pressed="false" data-filter={category}>{category}</button>)}
+        </div>
+      </div>
+      <div class="masonry">{mixed.map((photo) => <Photo photo={photo} sizes="(min-width: 1000px) 24vw, (min-width: 700px) 32vw, 48vw"/>)}</div>
+      <a class="text-link" href={href('/stays/etern-home-stay/')}>See the Kochi stay <ArrowUpRight size={18}/></a>
+    </div>
   </section>
   <StayCTA/>
+  <Lightbox/>
 </Layout>
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const photos = Array.from(document.querySelectorAll<HTMLElement>('.masonry .photo'));
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    photos.forEach((photo) => {
+      photo.classList.remove('reveal', 'is-visible');
+      photo.hidden = Boolean(filter) && photo.dataset.category !== filter;
+    });
+    // Fade the matching photographs in, one after another.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    photos.filter((photo) => !photo.hidden).forEach((photo, i) => photo.animate(
+      [{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'none' }],
+      { duration: 380, delay: Math.min(i, 8) * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
+    ));
+  }));
+</script>

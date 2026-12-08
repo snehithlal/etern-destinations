@@ -1,6 +1,6 @@
 # Etern Destinations
 
-A modern, mobile-first cottage website for Wayanad, Kerala. Built with **Astro, TypeScript, Tailwind CSS and Lucide**, with static HTML, responsive local images and locally hosted fonts. No backend, database or paid runtime is required for Phase 1.
+A mobile-first website for two homestays in Kerala (Wayanad and Kochi), with a photo gallery and WhatsApp enquiries. See [doc/content-guide.md](doc/content-guide.md) to edit stays and photos. Parts of the other documents below still describe an earlier single-cottage design. Built with **Astro, TypeScript, Tailwind CSS and Lucide**, with static HTML, responsive local images and locally hosted fonts. No backend, database or paid runtime is required for Phase 1.
 
 ## Development installation and setup
 

@@ -1,36 +1,40 @@
 # Content and image editing
 
-## Property information
+## Contact details
 
-Edit `src/data/site.ts`. Phone and WhatsApp values must be supplied by the owner. Set `phone` to an international number with `+`; set `whatsapp` to digits including country code, without `+` or spaces. Set email, exact address and a verified directions URL. Absent channels are intentionally hidden.
+Edit `src/data/site.ts`. Values must come from the owner. Set `whatsapp` to digits with the country code, without `+` or spaces. Set `phone` with `+`. Missing phone and email channels are hidden. A live build's tests fail while `whatsapp` is empty.
 
-The prose and FAQ answers live in their corresponding files under `src/pages/`. Do not infer capacity, parking, food, pet rules, Wi-Fi, views, accessibility, check-in times, prices or cancellation policy from placeholder pictures.
+## Stays
 
-Replace the provisional text on the Cottage and Contact pages when these facts are available. The regional coordinate text on Home is explicitly regional, not the cottage's exact location; replace or remove it when the actual address is approved.
+Everything about a stay is in `src/data/stays.ts`.
 
-## Replacing photographs
+| Field | What it controls |
+| --- | --- |
+| `facts` | The short table at the top of the stay page |
+| `amenities` | "What's here". List only what is confirmed or plainly visible in a real photograph |
+| `askAbout` | Unconfirmed items. Visitors tap them to add a question to their enquiry. Move an item to `amenities` once confirmed |
+| `chapters` | The order of the photo story, with a title, one line and a background tone |
+| `gallery` | The photographs. `category` drives the home page filters, `chapter` places the photo in the story |
+| `reel` | Photographs that cross-fade at the top of the stay page |
+| `theme` | The stay's colours |
 
-1. Obtain the owner's actual property photographs and permission to publish them.
-2. Replace the JPG files in `src/assets/images/`, preserving filenames, or update imports in `src/data/photos.ts`.
-3. Update each alt text to describe the actual image; remove the inspiration wording only once it is accurate.
-4. Update captions and categories. If adding/removing pictures, update the displayed filter counts in `src/pages/gallery.astro`.
-5. Check portrait crops on mobile. Adjust the relevant CSS `object-position` where needed.
-6. Replace `public/social.jpg` with a branded landscape sharing image (1200 × 630 recommended).
-7. Review all inspiration labels in Home, Cottage, Gallery, Explore and the social image alt text.
-8. Run `npm run verify`, then review the production preview on mobile and desktop.
+Do not invent capacity, prices, food, pet rules, Wi-Fi, accessibility, check-in times or cancellation terms.
 
-Astro automatically creates responsive image variants during the build. Imported images include dimensions to reduce layout shifts. Only the main hero and the first images on dedicated pages are loaded eagerly.
+## Adding photographs
 
-## Copy and SEO
+1. Use real photographs of the property, with permission to publish them. Ask anyone recognisable in them.
+2. Put the file in `src/assets/images/stays/`. A long edge of about 2400 px is enough.
+3. Import it in `src/data/stays.ts` and add one line to the stay's `gallery`, with `alt`, `caption`, `category` and `chapter`.
+4. The home page gallery shows every photograph that is not marked `render: true`. Its caption says only light and colour are adjusted, so keep that true.
+5. For AIVA Hillstay, add its photographs, replace `hero`, and add chapters. The photo story appears once the stay has more than one image.
+6. The home gallery caption and its closing link name the Kochi stay. Update them in `src/pages/index.astro` when AIVA photographs arrive.
 
-Write original copy describing this cottage and its actual location. Keep page titles concise and descriptions specific. Update the title/description passed to each page's Layout. Use one H1 per page and keep subsequent headings meaningful.
+The cover photograph is set in `src/data/photos.ts`.
 
-When adding a route, add it to navigation where useful and use `href('/your-route/')` for its internal links. Run the link checks after every change.
+## Fonts and colours
 
-## Adding contact links later
+Fonts are imported in `src/layouts/Layout.astro`. The font and colour tokens are at the top of `src/styles/global.css`.
 
-The header and mobile menu already provide a prominent route to Contact. Once phone/WhatsApp/email are configured, the Contact page and footer expose working channels. No server or form service is needed for those links.
+## Before publishing
 
-## Branding
-
-The current wordmark/favicon are original provisional artwork. Replace them with approved brand assets when available. Typography and colors are centralized at the top of `src/styles/global.css`; the Brand component controls the shared wordmark.
+Run `npm run verify` and `npm run test:browser`, then check the pages on a phone.

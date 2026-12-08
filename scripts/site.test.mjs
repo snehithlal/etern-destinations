@@ -39,3 +39,7 @@ test('contact route does not include unconnected enquiry forms', async () => {
   const html = await readFile(path.join(root, 'contact/index.html'), 'utf8');
   assert.doesNotMatch(html, /<form(?:\s|>)/);
 });
+test('a live build has a real WhatsApp number', { skip: !live }, async () => {
+  const html = await readFile(path.join(root, 'contact/index.html'), 'utf8');
+  assert.doesNotMatch(html, /wa\.me\/\?/, 'Set site.whatsapp in src/data/site.ts before launch.');
+});

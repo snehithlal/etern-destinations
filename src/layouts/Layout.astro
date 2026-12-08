@@ -1,14 +1,15 @@
 ---
 import '@fontsource-variable/dm-sans';
-import '@fontsource/cormorant-garamond/400.css';
-import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import EnquirySheet from '../components/EnquirySheet.astro';
 import { site, href } from '../data/site';
-interface Props { title: string; description?: string; overlay?: boolean; schemaExtra?: Record<string, unknown>; }
-const { title, description = site.description, overlay = false, schemaExtra } = Astro.props;
+interface Props { title: string; description?: string; overlay?: boolean; enquire?: string; schemaExtra?: Record<string, unknown>; }
+const { title, description = site.description, overlay = false, enquire = '', schemaExtra } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: new URL(href('/'), Astro.site).href, description, inLanguage: 'en-IN' };
 ---
@@ -29,9 +30,10 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: sit
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header overlay={overlay}/>
+    <Header overlay={overlay} enquire={enquire}/>
     <main id="main"><slot/></main>
-    <Footer/>
+    <Footer enquire={enquire}/>
+    <EnquirySheet/>
     <script>
       import '../scripts/reveal';
     </script>

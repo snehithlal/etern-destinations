@@ -1,22 +1,22 @@
 ---
 import Brand from './Brand.astro';
 import { nav, href, site, contactLinks } from '../data/site';
-import { ArrowUpRight, MapPin } from '@lucide/astro';
-import { stays } from '../data/stays';
-const onContact = Astro.url.pathname === href('/contact/');
+import { enquiryUrl, stays } from '../data/stays';
+import { MessageCircle } from '@lucide/astro';
+const { enquire = '' } = Astro.props;
+const current = stays.find((stay) => stay.slug === enquire);
 ---
 <footer class="site-footer">
   <div class="container footer-top">
-    <div><Brand/><p>A slower kind of stay.<br/>A little closer to nature.</p><div class="footer-find"><span class="eyebrow">Find us</span>{stays.map(s => <p><a href={href(`/stays/${s.slug}/`)}>{s.name}</a><br/>{s.address}</p>)}</div></div>
-    <div class="footer-links"><span class="eyebrow">Find your way</span>{nav.map(item => <a href={href(item.path)}>{item.label}</a>)}</div>
-    <div class="footer-contact"><span class="eyebrow">A change of pace</span><h2>Your next chapter,<br/><em>somewhere quieter.</em></h2><a class="text-link" href={href('/contact/')}>Let’s plan your stay <ArrowUpRight size={18}/></a>{contactLinks.slice(0,1).map(link => <a class="text-link" href={link.url}>{link.label}<ArrowUpRight size={16}/></a>)}</div>
+    <div><Brand/><p>{site.tagline}</p></div>
+    <div><h2>Stays</h2>{stays.map(s => <p><a href={href(`/stays/${s.slug}/`)}>{s.name}</a><br/>{s.address}</p>)}</div>
+    <div class="footer-links"><h2>Explore</h2>{nav.map(item => <a href={href(item.path)}>{item.label}</a>)}{contactLinks.map(link => <a href={link.url}>{link.label}</a>)}</div>
   </div>
-  <div class="container footer-bottom"><span>© {new Date().getFullYear()} {site.name}</span><span>Made for unhurried days.</span><a href={href('/privacy/')}>Privacy</a></div>
+  <div class="container footer-bottom"><span>© {new Date().getFullYear()} {site.name}</span><a href={href('/privacy/')}>Privacy</a></div>
 </footer>
-{!site.live && <aside class="preview-notice" aria-label="Website preview notice">Design preview · Some photographs are design renders or stock images. Property details and contact information are being confirmed.</aside>}
+{!site.live && <aside class="preview-notice" aria-label="Website preview notice">Design preview. AIVA Hillstay is shown as a design render. Property details and contact information are being confirmed.</aside>}
 
-{(contactLinks.length > 0 || !onContact) && <nav class="mobile-contact" aria-label="Quick contact">
-  {contactLinks.length > 0
-    ? contactLinks.slice(0, 2).map(link => <a href={link.url}>{link.label}<ArrowUpRight size={16}/></a>)
-    : <a href={site.bookingUrl || href('/contact/')}>{site.bookingUrl ? 'Book your stay' : 'Plan your stay'}<ArrowUpRight size={16}/></a>}
-</nav>}
+<nav class="mobile-contact" aria-label="Quick contact">
+  <a href={enquiryUrl(current)} data-enquire={enquire} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> {current ? `Enquire about ${current.name}` : 'Enquire on WhatsApp'}</a>
+  {site.phone && <a class="is-secondary" href={`tel:${site.phone}`}>Call</a>}
+</nav>

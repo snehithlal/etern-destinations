@@ -37,3 +37,10 @@ Contact numbers/timings on the Explore page come from public DTPC Wayanad and Ke
 
 - Home hero uses the owner-supplied Etern Home Stay bedroom photo.
 - `src/assets/images/stays/`: owner-supplied photographs of Etern Home Stay and an Etern Architects render of AIVA Hillstay, from the owner's folder (Dec 2026). Replace the AIVA render with real photographs when available.
+
+## Photo corrections (8 December 2026)
+
+`home-51, 54, 56, 59, 60, 62, 65, 66, 68, 69, 72, 73` had light, colour balance and sharpness adjusted. `home-72` also had a strip of road cropped from the bottom. Nothing was added, removed or AI-generated. `home-55` (cover) and the AIVA render are unchanged. The originals are in git history.
+
+The home page gallery says only light and colour are adjusted. Keep that true for any new photograph. Mark any render with `render: true` in `src/data/stays.ts`.
+

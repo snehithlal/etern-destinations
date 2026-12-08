@@ -1,0 +1,58 @@
+---
+import { X, ArrowLeft, ArrowRight } from '@lucide/astro';
+---
+<dialog class="lightbox" aria-label="Photograph viewer">
+  <div class="lightbox-top"><span data-count></span><button type="button" data-close aria-label="Close photograph"><X/></button></div>
+  <img alt="" />
+  <div class="lightbox-bottom">
+    <button type="button" data-prev aria-label="Previous photograph"><ArrowLeft/></button>
+    <p id="lightbox-caption" aria-live="polite"></p>
+    <button type="button" data-next aria-label="Next photograph"><ArrowRight/></button>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const image = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('#lightbox-caption');
+  const count = dialog?.querySelector('[data-count]');
+  const all = Array.from(document.querySelectorAll<HTMLAnchorElement>('.gallery-open'));
+  // Respect the gallery filter: only step through photographs that are showing.
+  const visible = () => all.filter((link) => !link.closest('[hidden]'));
+  let current = 0;
+  let opener: HTMLAnchorElement | undefined;
+  function show(index: number) {
+    const links = visible();
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    if (image) {
+      image.src = link.href; image.alt = link.dataset.alt || '';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) image.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    }
+    if (caption) caption.textContent = link.dataset.caption || '';
+    if (count) count.textContent = `${current + 1} of ${links.length}`;
+    dialog?.classList.toggle('is-single', links.length < 2);
+  }
+  all.forEach((link) => link.addEventListener('click', (event) => {
+    if (!dialog?.showModal) return;
+    event.preventDefault();
+    opener = link;
+    show(visible().indexOf(link));
+    dialog.showModal();
+    document.documentElement.classList.add('modal-open');
+  }));
+  dialog?.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+  dialog?.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+  dialog?.addEventListener('keydown', (event) => { if (event.key === 'ArrowRight') show(current + 1); if (event.key === 'ArrowLeft') show(current - 1); });
+  dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog?.addEventListener('close', () => { document.documentElement.classList.remove('modal-open'); opener?.focus(); });
+  // Swipe left or right on touch screens.
+  let startX: number | null = null;
+  image?.addEventListener('pointerdown', (event) => { startX = event.clientX; });
+  image?.addEventListener('pointerup', (event) => {
+    if (startX === null) return;
+    const delta = event.clientX - startX;
+    if (Math.abs(delta) > 45) show(current + (delta < 0 ? 1 : -1));
+    startX = null;
+  });
+</script>

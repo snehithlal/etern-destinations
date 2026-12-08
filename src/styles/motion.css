@@ -1,81 +1,64 @@
-/* Shape, sticky navigation and motion. */
+/* Motion, the sticky header states, the phone menu and the phone action bar. */
 @view-transition { navigation: auto; }
 
-h1, h2, h3 { text-wrap: balance; }
-
-/* Soft corners */
-.button { border-radius: 999px; transition: background .25s, color .25s, transform .25s var(--ease), box-shadow .25s; }
-.button:hover { box-shadow: 0 10px 24px #12241f26; }
-.button:active, .moment-card:active, .gallery-open:active, .contact-option:active { transform: scale(.98); }
-.button svg { transition: transform .25s var(--ease); }
-.button:hover svg { transform: translate(3px, -3px); }
-.cottage-feature, .moment-image, .wide-photo, .gallery-open, .travel-note, .location-card, .coming-soon, .lightbox { border-radius: var(--radius); overflow: hidden; }
-.wide-photo img, .gallery-open img { border-radius: var(--radius); }
-.gallery-expand { border-radius: 50%; }
-
-/* Sticky header */
-.site-header { position: sticky; top: 0; z-index: 30; background: var(--cream); transition: background .3s, color .3s, box-shadow .3s; }
-.header-overlay { position: fixed; background: transparent; }
-.header-inner { transition: min-height .3s var(--ease); }
+.site-header { transition: background-color .3s, color .3s, box-shadow .3s; }
 .site-header.is-scrolled { background: var(--cream); color: var(--forest); border-bottom-color: var(--line); box-shadow: 0 6px 24px #12241f14; }
-.site-header.is-scrolled .header-inner { min-height: 72px; }
-.header-overlay.is-scrolled .header-cta { border-color: #a4ad9e; color: var(--forest); }
+.header-overlay.is-scrolled .header-cta { border-color: #8c9686; color: var(--forest); }
 
-/* Full screen mobile menu */
-html.menu-locked { overflow: hidden; }
 .site-header:has(.menu-toggle[aria-expanded='true']) { background: var(--forest); color: #fff; border-bottom-color: #ffffff20; box-shadow: none; }
-.mobile-nav { height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 28px 48px; box-shadow: none; animation: menu-in .35s var(--ease); }
-.mobile-nav a { min-height: 68px; font-family: var(--font-serif); font-size: 34px; line-height: 1.2; animation: rise .5s var(--ease) backwards; }
+.mobile-nav { height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; padding: 12px var(--gutter) 48px; animation: menu-in .3s var(--ease); }
+.mobile-nav a { display: flex; align-items: center; min-height: 68px; border-bottom: 1px solid #ffffff20; font-family: var(--display); font-size: 32px; }
 .mobile-nav a[aria-current='page'] { color: #f0e9ce; font-style: italic; }
-.mobile-nav a:nth-child(2) { animation-delay: .06s; }
-.mobile-nav a:nth-child(3) { animation-delay: .12s; }
-.mobile-nav a:nth-child(4) { animation-delay: .18s; }
-.mobile-nav a:nth-child(5) { animation-delay: .24s; }
 
-/* Entrance */
-.hero { overflow: hidden; }
-.hero-image { animation: settle 2.4s var(--ease) both; }
-.hero-copy > * { animation: rise .9s var(--ease) backwards; }
-.hero-copy > h1 { animation-delay: .12s; }
-.hero-copy > p { animation-delay: .24s; }
-.hero-copy > .button { animation-delay: .36s; }
-.hero-bottom a svg { animation: nudge 2s ease-in-out infinite; }
-.page-heading > * { animation: rise .8s var(--ease) backwards; }
-.page-heading > h1 { animation-delay: .1s; }
-.page-heading > p { animation-delay: .2s; }
+/* Cover: the photograph settles while the headline rises line by line. */
+.hero-image { animation: settle 3s var(--ease) both; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero h1 .line > span { display: block; animation: lift 1s var(--ease) .15s backwards; }
+.hero h1 em > span { animation-delay: .35s; }
+.hero-copy > p { animation: rise .9s var(--ease) .65s backwards; }
+.hero-copy > .hero-actions { animation: rise .9s var(--ease) .8s backwards; }
+.stay-intro-copy > * { animation: rise .8s var(--ease) backwards; }
+.stay-intro-copy > :nth-child(2) { animation-delay: .08s; }
+.stay-intro-copy > :nth-child(3) { animation-delay: .16s; }
+.stay-intro-copy > :nth-child(4) { animation-delay: .22s; }
+.stay-intro-copy > :nth-child(5) { animation-delay: .28s; }
+.stay-intro-copy > :nth-child(n+6) { animation-delay: .34s; }
+/* A render has no slideshow, so it moves very slowly instead. */
+.stay-intro-image:not([data-reel]) img { animation: settle 6s var(--ease) both; }
+.reel-frame img { transition: transform 5s ease-out; }
+.is-playing .reel-frame.is-current img { transform: scale(1.06); }
 
-/* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(28px); }
-.reveal.is-visible { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
-
-@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
-@keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
-@keyframes settle { from { transform: scale(1.12); } }
-@keyframes nudge { 50% { transform: translateY(5px); } }
-
-/* Bottom action bar on phones */
-.mobile-contact { display: none; }
-@media (max-width: 899px) {
-  .header-inner, .site-header.is-scrolled .header-inner { min-height: 72px; }
+/* The cover drifts as you scroll, where the browser supports scroll timelines. */
+@supports (animation-timeline: view()) {
+  .hero-image { animation: settle 3s var(--ease) both, drift linear both; animation-timeline: auto, view(); animation-range: normal, exit; }
+  .stay-cta .cta-inner > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
 }
+
+/* Scroll reveal: content lifts, photographs fade in and grow very slightly, one after another. */
+.reveal { opacity: 0; transform: translateY(30px); }
+.reveal.is-visible { opacity: 1; transform: none; transition: opacity .8s var(--ease) var(--delay, 0ms), transform .8s var(--ease) var(--delay, 0ms); }
+.photo.reveal { transform: translateY(14px) scale(.96); }
+.photo.reveal.is-visible { transform: none; transition-duration: .6s; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes lift { from { transform: translateY(105%); } }
+@keyframes settle { from { scale: 1.14; } }
+@keyframes drift { to { translate: 0 12%; } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes slide-up { from { transform: translateY(100%); } }
+
+/* Bottom enquiry bar on phones */
+.mobile-contact { display: none; }
 @media (max-width: 599px) {
-  .mobile-contact { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 10px; background: var(--cream); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px #12241f14; transition: transform .35s var(--ease), visibility .35s; }
-  .mobile-contact a { display: flex; justify-content: center; align-items: center; gap: 10px; flex: 1; min-height: 48px; border-radius: 999px; background: var(--forest); color: #fff; font-size: 14px; font-weight: 500; }
-  body:has(.mobile-contact) { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
-  /* On the home page the bar waits until the hero button has scrolled away. */
+  .mobile-contact { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--cream); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px #12241f14; transition: transform .35s var(--ease), visibility .35s; }
+  .mobile-contact a { display: flex; flex: 1; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: 999px; background: var(--forest); color: #fff; font-size: .9375rem; font-weight: 500; }
+  .mobile-contact a.is-secondary { flex: 0 0 96px; background: transparent; color: var(--forest); border: 1px solid #8c9686; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .sheet[open] { animation: slide-up .35s var(--ease); }
+  /* On the home page the bar waits until the cover buttons have scrolled away. */
   @media (scripting: enabled) {
     html:not(.past-hero) body:has(.hero) .mobile-contact { transform: translateY(100%); visibility: hidden; }
   }
-  .cottage-feature, .moment-image, .wide-photo, .gallery-open { --radius: 16px; }
-}
-
-@media (max-width: 599px) and (max-height: 720px) {
-  .hero-bottom { display: none; }
-}
-
-@media (scripting: none) {
-  .site-header, .header-overlay { position: relative; }
-  .mobile-nav[hidden] { height: auto; background: var(--forest); }
 }
 
 @media (prefers-reduced-motion: reduce) {

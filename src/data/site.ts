@@ -16,6 +16,7 @@ export const site = {
 
 export const nav = [
   { label: 'Our stays', path: '/#stays' },
+  { label: 'Gallery', path: '/#gallery' },
   { label: 'Contact', path: '/contact/' },
 ];
 
